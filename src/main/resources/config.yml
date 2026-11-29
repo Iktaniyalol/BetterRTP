@@ -48,6 +48,13 @@ Settings:
   PreloadRadius: 5
   ## Maximum amount of tries before BetterRTP gives up and sends a NotSafeMessage #
   MaxAttempts: 32
+  ## Rejects spots with steep terrain nearby (ravines, cliff edges)
+  RavineCheck:
+    Enabled: true
+    ## Maximum height difference (in blocks) between the target spot and the surrounding terrain
+    MaxHeightDifference: 12
+    ## Scan radius (in blocks) around the target spot
+    Radius: 5
   RtpOnFirstJoin: # Will execute as console to override delays
     Enabled: false # Make the player rtp when joining the server for the first time
     World: 'world' # World to first rtp in

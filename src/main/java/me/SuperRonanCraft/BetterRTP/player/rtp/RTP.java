@@ -27,6 +27,8 @@ public class RTP {
     @Getter List<String> disabledWorlds, blockList;
     int maxAttempts, delayTime;
     boolean cancelOnMove, cancelOnDamage;
+    @Getter boolean ravineCheckEnabled;
+    @Getter int ravineMaxHeightDifference, ravineCheckRadius;
     public final HashMap<String, WORLD_TYPE> world_type = new HashMap<>();
     //Worlds
     @Getter private final WorldDefault RTPdefaultWorld = new WorldDefault();
@@ -42,6 +44,9 @@ public class RTP {
         cancelOnMove = config.getBoolean("Settings.Delay.CancelOnMove");
         cancelOnDamage = config.getBoolean("Settings.Delay.CancelOnDamage");
         blockList = config.getStringList("BlacklistedBlocks");
+        ravineCheckEnabled = config.getBoolean("Settings.RavineCheck.Enabled");
+        ravineMaxHeightDifference = config.getInt("Settings.RavineCheck.MaxHeightDifference");
+        ravineCheckRadius = config.getInt("Settings.RavineCheck.Radius");
         //Overrides
         RTPLoader.loadOverrides(overriden);
         //WorldType

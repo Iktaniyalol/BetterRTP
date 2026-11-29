@@ -2,6 +2,7 @@ package me.SuperRonanCraft.BetterRTP.references.rtpinfo;
 
 import io.papermc.lib.PaperLib;
 import me.SuperRonanCraft.BetterRTP.BetterRTP;
+import me.SuperRonanCraft.BetterRTP.player.rtp.RTP;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.RTPWorld;
 import me.SuperRonanCraft.BetterRTP.references.rtpinfo.worlds.WORLD_TYPE;
 import org.bukkit.*;
@@ -111,10 +112,48 @@ public class RandomLocation {
         //Between max and min y
         if (    b.getY() >= minY
                 && b.getY() <= maxY
-                && !badBlock(b.getType().name(), x, z, world, biomes)) {
+                && !badBlock(b.getType().name(), x, z, world, biomes)
+                && !isNearCliff(world, x, z)) {
             return new Location(world, x, b.getY() + 1, z);
         }
         return null;
+    }
+
+    private static boolean isNearCliff(World world, int x, int z) {
+        RTP rtp = BetterRTP.getInstance().getRTP();
+        if (!rtp.isRavineCheckEnabled())
+            return false;
+        int radius = rtp.getRavineCheckRadius();
+        int maxDiff = rtp.getRavineMaxHeightDifference();
+        if (radius <= 0 || maxDiff <= 0)
+            return false;
+        int min = terrainHeight(world, x, z);
+        int max = min;
+        for (int dx = -radius; dx <= radius; dx += radius)
+            for (int dz = -radius; dz <= radius; dz += radius) {
+                if (dx == 0 && dz == 0)
+                    continue;
+                int h = terrainHeight(world, x + dx, z + dz);
+                min = Math.min(min, h);
+                max = Math.max(max, h);
+            }
+        return max - min > maxDiff;
+    }
+
+    private static int terrainHeight(World world, int x, int z) {
+        int y = world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES);
+        Block b = world.getBlockAt(x, y, z);
+        int tries = 0;
+        while (isVegetation(b.getType().name()) && tries++ < 25) {
+            y--;
+            b = world.getBlockAt(x, y, z);
+        }
+        return y;
+    }
+
+    private static boolean isVegetation(String block) {
+        return block.contains("LOG") || block.contains("STEM")
+                || block.contains("BAMBOO") || block.contains("CACTUS");
     }
 
     public static Block getHighestBlock(int x, int z, World world) {
