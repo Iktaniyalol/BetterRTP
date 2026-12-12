@@ -18,16 +18,16 @@ class RTPDelay implements Listener {
     private final boolean cancelOnMove, cancelOnDamage;
     private final RTPPlayer rtp;
 
-    RTPDelay(CommandSender sendi, RTPPlayer rtp, int delay, boolean cancelOnMove, boolean cancelOnDamage) {
+    RTPDelay(CommandSender sendi, RTPPlayer rtp, double delay, boolean cancelOnMove, boolean cancelOnDamage) {
         this.cancelOnMove = cancelOnMove;
         this.cancelOnDamage = cancelOnDamage;
         this.rtp = rtp;
         delay(sendi, delay);
     }
 
-    private void delay(CommandSender sendi, int delay) {
+    private void delay(CommandSender sendi, double delay) {
         if (!getPl().getRTP().getTeleport().beforeTeleportDelay(rtp.getPlayer(), delay)) {
-            task = AsyncHandler.syncLater(run(sendi, this), delay * 20L);
+            task = AsyncHandler.syncLater(run(sendi, this), Math.round(delay * 20.0));
             if (cancelOnMove || cancelOnDamage)
                 Bukkit.getPluginManager().registerEvents(this, BetterRTP.getInstance());
         }

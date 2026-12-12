@@ -96,7 +96,7 @@ public class RTPTeleport {
         return event.isCancelled();
     }
 
-    public boolean beforeTeleportDelay(Player p, int delay) { //Only Delays should call this
+    public boolean beforeTeleportDelay(Player p, double delay) { //Only Delays should call this
         RTP_TeleportPreEvent event = new RTP_TeleportPreEvent(p);
         getPl().getServer().getPluginManager().callEvent(event);
         if (!event.isCancelled()) {

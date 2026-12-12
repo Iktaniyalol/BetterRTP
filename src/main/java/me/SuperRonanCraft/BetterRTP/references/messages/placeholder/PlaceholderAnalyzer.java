@@ -25,6 +25,8 @@ public class PlaceholderAnalyzer {
             str = location(str, (Location) info);
         if (info instanceof Integer)
             str = ints(str, (Integer) info);
+        if (info instanceof Double)
+            str = doubles(str, (Double) info);
         if (info instanceof Biome)
             str = biome(str, (Biome) info);
         if (info instanceof WorldPlayer)
@@ -114,6 +116,23 @@ public class PlaceholderAnalyzer {
         if (str.contains(Placeholders.TIME.name))
             str = str.replace(Placeholders.TIME.name, String.valueOf(num));
         return str;
+    }
+
+    private static String doubles(String str, double num) {
+        String value = format(num);
+        if (str.contains(Placeholders.ATTEMPTS.name))
+            str = str.replace(Placeholders.ATTEMPTS.name, value);
+        if (str.contains(Placeholders.PRICE.name))
+            str = str.replace(Placeholders.PRICE.name, value);
+        if (str.contains(Placeholders.DELAY.name))
+            str = str.replace(Placeholders.DELAY.name, value);
+        if (str.contains(Placeholders.TIME.name))
+            str = str.replace(Placeholders.TIME.name, value);
+        return str;
+    }
+
+    public static String format(double value) {
+        return value == Math.floor(value) ? String.valueOf((long) value) : String.valueOf(value);
     }
 
     private static String biome(String str, Biome biome) {

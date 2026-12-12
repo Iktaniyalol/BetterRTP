@@ -100,7 +100,9 @@ public class CooldownHandler {
 
     public long timeLeft(CommandSender sendi, CooldownData data, WorldPlayer pWorld) {
         long cooldown = data.getTime();
-        long timeLeft = ((cooldown / 1000) + pWorld.getCooldown()) - (System.currentTimeMillis() / 1000);
+        long groupCooldown = BetterRTP.getInstance().getSettings().getGroupSettings()
+                .resolveCooldown(pWorld.getPlayer(), pWorld.getCooldown());
+        long timeLeft = ((cooldown / 1000) + groupCooldown) - (System.currentTimeMillis() / 1000);
         //if (BetterRTP.getInstance().getSettings().isDelayEnabled() && !PermissionNode.BYPASS_DELAY.check(sendi))
         //    timeLeft = timeLeft + BetterRTP.getInstance().getSettings().getDelayTime();
         return timeLeft * 1000L;

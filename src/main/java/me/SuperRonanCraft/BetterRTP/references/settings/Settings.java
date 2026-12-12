@@ -15,6 +15,7 @@ public class Settings {
     @Getter private int preloadRadius; //Amount of chunks to load around a safe rtp location (clamped (0 - 16))
     //Dependencies
     private final SoftDepends depends = new SoftDepends();
+    @Getter private final GroupSettings groupSettings = new GroupSettings();
     @Getter private boolean protocolLibSounds;
     @Getter private boolean locationEnabled;
     @Getter private boolean useLocationIfAvailable;
@@ -69,6 +70,7 @@ public class Settings {
         placeholder_timeInf = FileOther.FILETYPE.PLACEHOLDERS.getString("Config.TimeFormat.Infinite");
         placeholder_timeSeparator_middle = FileOther.FILETYPE.PLACEHOLDERS.getString("Config.TimeFormat.Separator.Middle");
         placeholder_timeSeparator_last = FileOther.FILETYPE.PLACEHOLDERS.getString("Config.TimeFormat.Separator.Last");
+        groupSettings.load();
         depends.load();
     }
 

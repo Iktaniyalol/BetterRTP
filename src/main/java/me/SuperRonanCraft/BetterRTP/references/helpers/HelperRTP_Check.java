@@ -76,7 +76,7 @@ public class HelperRTP_Check {
 
     public static boolean applyDelay(Player player) {
         return getPl().getSettings().isDelayEnabled()
-                && getPl().getSettings().getDelayTime() > 0
+                && getPl().getSettings().getGroupSettings().resolveDelay(player, getPl().getSettings().getDelayTime()) > 0
                 && !PermissionNode.BYPASS_DELAY.check(player);
     }
 

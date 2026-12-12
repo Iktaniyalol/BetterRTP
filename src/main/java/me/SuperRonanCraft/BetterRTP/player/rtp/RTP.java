@@ -92,7 +92,8 @@ public class RTP {
         RTPPlayer rtpPlayer = new RTPPlayer(p, this, pWorld, type);
         // Delaying? Else, just go
         if (pWorld.getPlayerInfo().applyDelay && HelperRTP_Check.applyDelay(pWorld.getPlayer())) {
-            new RTPDelay(sendi, rtpPlayer, delayTime, cancelOnMove, cancelOnDamage);
+            double delay = getPl().getSettings().getGroupSettings().resolveDelay(p, delayTime);
+            new RTPDelay(sendi, rtpPlayer, delay, cancelOnMove, cancelOnDamage);
         } else {
             if (!teleport.beforeTeleportInstant(sendi, p))
                 rtpPlayer.randomlyTeleport(sendi);

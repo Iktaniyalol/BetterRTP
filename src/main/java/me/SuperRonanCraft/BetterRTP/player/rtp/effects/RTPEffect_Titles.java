@@ -2,6 +2,7 @@ package me.SuperRonanCraft.BetterRTP.player.rtp.effects;
 
 import me.SuperRonanCraft.BetterRTP.references.file.FileOther;
 import me.SuperRonanCraft.BetterRTP.references.messages.Message;
+import me.SuperRonanCraft.BetterRTP.references.messages.placeholder.PlaceholderAnalyzer;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -21,7 +22,7 @@ public class RTPEffect_Titles {
                 titles.put(type, new RTP_TITLE(type.path));
     }
 
-    public void showTitle(RTP_TITLE_TYPE type, Player p, Location loc, int attempts, int delay) {
+    public void showTitle(RTP_TITLE_TYPE type, Player p, Location loc, int attempts, double delay) {
         if (titles.containsKey(type)) {
             String title = getPlaceholders(titles.get(type).title, p, loc, attempts, delay);
             String sub = getPlaceholders(titles.get(type).subTitle, p, loc, attempts, delay);
@@ -33,13 +34,13 @@ public class RTPEffect_Titles {
         return titles.containsKey(type) && titles.get(type).send_message || !enabled;
     }
 
-    private String getPlaceholders(String str, Player p, Location loc, int attempts, int delay) {
+    private String getPlaceholders(String str, Player p, Location loc, int attempts, double delay) {
         return str.replace("%player%", p.getName())
                 .replace("%x%", String.valueOf(loc.getBlockX()))
                 .replace("%y%", String.valueOf(loc.getBlockY()))
                 .replace("%z%", String.valueOf(loc.getBlockZ()))
                 .replace("%attempts%", String.valueOf(attempts))
-                .replace("%time%", String.valueOf(delay));
+                .replace("%time%", PlaceholderAnalyzer.format(delay));
     }
 
     private void show(Player p, String title, String sub) {
