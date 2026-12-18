@@ -52,7 +52,7 @@
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.2.0</version>
                 <configuration>
-                    <outputDirectory>../../../Java/plugins</outputDirectory>
+                    <outputDirectory>${project.basedir}/target/plugins</outputDirectory>
                 </configuration>
             </plugin>
             <plugin>
